@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MPI Bahasa Indonesia Kelas 7 - Teks Deskripsi</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#4F46E5', // Indigo 600
+                        secondary: '#10B981', // Emerald 500
+                        accent: '#F59E0B', // Amber 500
+                        background: '#F3F4F6', // Gray 100
+                        text: '#1F2937', // Gray 800
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        comic: ['"Comic Sans MS"', '"Chalkboard SE"', 'sans-serif'], // For a slightly more playful tone where appropriate
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Styles for better Interactive Flat Panel Experience */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F3F4F6;
+            color: #1F2937;
+            overflow-x: hidden; /* Prevent horizontal scroll */
+            user-select: none; /* Prevent accidental text selection on touch panels */
+        }
+        
+        /* Smooth transitions */
+        .page-transition {
+            transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out;
+        }
+        .page-hidden {
+            opacity: 0;
+            pointer-events: none;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            transform: scale(0.95);
+        }
+        .page-active {
+            opacity: 1;
+            pointer-events: auto;
+            position: relative;
+            z-index: 10;
+            transform: scale(1);
+        }
+
+        /* Large Touch Targets */
+        button {
+            touch-action: manipulation; /* Improves touch responsiveness */
+        }
+        
+        /* Glassmorphism effects for cards */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.1);
+        }
+
+        /* Custom Scrollbar for IFP */
+        ::-webkit-scrollbar {
+            width: 12px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1; 
+            border-radius: 8px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1; 
+            border-radius: 8px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8; 
+        }
+
+        /* Adventure Map Styles */
+        .level-node {
+            transition: all 0.2s;
+        }
+        .level-node.locked {
+            filter: grayscale(100%);
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+        .level-node.unlocked:hover {
+            transform: scale(1.1);
+        }
+        
+        .pulse-animation {
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(79, 70, 229, 0.7); }
+            70% { transform: scale(1.05); box-shadow: 0 0 0 15px rgba(79, 70, 229, 0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(79, 70, 229, 0); }
+        }
+    </style>
+</head>
+<body class="h-screen w-screen overflow-hidden flex flex-col relative text-lg sm:text-xl lg:text-2xl">
+
+    <header id="main-header" class="bg-primary text-white p-4 shadow-md flex justify-between items-center z-50 hidden">
+        <div class="flex items-center gap-4">
+            <button onclick="navigate('home-menu')" class="text-white hover:text-gray-200 transition p-2 rounded-full hover:bg-white/20">
+                <i class="fas fa-home text-2xl lg:text-3xl"></i>
+            </button>
+            <h1 class="text-xl lg:text-3xl font-bold font-comic tracking-wide hidden sm:block">MPI Teks Deskripsi</h1>
+        </div>
+        
+        <div class="flex items-center gap-6">
+            <div id="user-info-display" class="hidden sm:flex items-center bg-white/20 px-4 py-2 rounded-full text-sm lg:text-lg font-medium">
+                <i class="fas fa-user-graduate mr-2"></i>
+                <span id="display-name">Siswa</span>
+            </div>
+            
+            <button onclick="toggleFullscreen()" class="text-white hover:text-gray-200 transition p-2 rounded-full hover:bg-white/20" title="Layar Penuh">
+                <i id="fullscreen-icon" class="fas fa-expand text-2xl lg:text-3xl"></i>
+            </button>
+        </div>
+    </header>
+
+    <main class="flex-grow relative overflow-y-auto p-4 sm:p-6 lg:p-8">
+        
+        <!-- ================= PAGE: WELCOME (PENGANTAR) ================= -->
+        <section id="page-welcome" class="page-transition page-active min-h-full flex items-center justify-center">
+            <div class="glass-card max-w-4xl w-full p-8 lg:p-12 rounded-3xl text-center shadow-2xl relative overflow-hidden border-t-8 border-primary">
+                
+                <div class="absolute top-0 right-0 p-4 opacity-10">
+                    <i class="fas fa-book-open text-9xl"></i>
+                </div>
+
+                <h1 class="text-4xl lg:text-6xl font-bold text-primary mb-4 font-comic">Selamat Datang!</h1>
+                <p class="text-2xl lg:text-3xl text-gray-700 mb-8 font-medium">Petualangan Mengenal Objek dalam Teks Deskripsi</p>
+                
+                <div class="bg-blue-50 border-l-8 border-blue-400 p-6 rounded-r-xl mb-10 text-left shadow-inner flex flex-col md:flex-row items-center gap-6">
+                    <div class="w-32 h-32 lg:w-40 lg:h-40 shrink-0 bg-primary rounded-full flex items-center justify-center border-4 border-white shadow-lg overflow-hidden">
+                        <!-- Placeholder for Ibu Ananda's Photo (Cartoon style) -->
+                        <img src="https://placehold.co/150x150/4F46E5/FFFFFF?text=Ibu+Ananda" alt="Ibu Ananda" class="w-full h-full object-cover">
+                    </div>
+                    <div>
+                        <h3 class="text-xl lg:text-2xl font-bold text-gray-800 mb-2">Pesan dari Ibu Ananda:</h3>
+                        <p class="text-lg lg:text-xl text-gray-600 italic">"Halo anak-anak hebat! Selamat datang di Media Pembelajaran Interaktif ini. Hari ini kita akan menjadi detektif kata, mencari tahu rahasia apa yang disembunyikan dalam sebuah teks deskripsi. Siapkan semangat belajar kalian, karena petualangan seru sudah menanti. Mari belajar sambil bermain dengan riang gembira!"</p>
+                    </div>
+                </div>
+
+                <div class="max-w-md mx-auto space-y-6">
+                    <div>
+                        <label for="input-name" class="block text-left text-gray-700 font-bold mb-2">Nama Lengkap Pahlawan (Kamu):</label>
+                        <input type="text" id="input-name" placeholder="Ketik nama lengkapmu di sini..." class="w-full px-5 py-4 rounded-xl border-2 border-gray-300 focus:border-primary focus:ring-4 focus:ring-primary/20 text-xl lg:text-2xl transition shadow-sm outline-none">
+                    </div>
+                    <div>
+                        <label for="input-school" class="block text-left text-gray-700 font-bold mb-2">Asal Markas (Sekolah):</label>
+                        <input type="text" id="input-school" placeholder="Contoh: SMPN 3 Geleo Asa" class="w-full px-5 py-4 rounded-xl border-2 border-gray-300 focus:border-primary focus:ring-4 focus:ring-primary/20 text-xl lg:text-2xl transition shadow-sm outline-none">
+                    </div>
+                    <button onclick="startJourney()" class="w-full bg-primary hover:bg-indigo-700 text-white font-bold py-4 px-8 rounded-xl shadow-lg transform transition hover:scale-105 active:scale-95 text-2xl mt-4 flex items-center justify-center gap-3">
+                        Mulai Petualangan <i class="fas fa-rocket"></i>
+                    </button>
+                    <p id="welcome-error" class="text-red-500 font-medium hidden">Mohon isi nama dan asal sekolahmu dulu ya!</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= PAGE: MAIN MENU ================= -->
+        <section id="page-home-menu" class="page-transition page-hidden min-h-full flex flex-col items-center justify-center">
+            <h2 class="text-4xl lg:text-5xl font-bold text-gray-800 mb-8 font-comic text-center">Peta Petualangan Belajar</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 w-full max-w-6xl">
+                
+                <!-- Menu 1 -->
+                <button onclick="navigate('tujuan-panduan')" class="glass-card p-6 rounded-3xl flex flex-col items-center justify-center gap-4 hover:shadow-xl transition transform hover:-translate-y-2 group border-b-8 border-blue-500">
+                    <div class="w-24 h-24 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center text-4xl group-hover:scale-110 transition shadow-inner">
+                        <i class="fas fa-bullseye"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 text-center">1. Tujuan & Panduan</h3>
+                    <p class="text-gray-500 text-center text-sm lg:text-base">Misi apa yang akan kita capai?</p>
+                </button>
+
+                <!-- Menu 2 -->
+                <button onclick="navigate('rangkuman-materi')" class="glass-card p-6 rounded-3xl flex flex-col items-center justify-center gap-4 hover:shadow-xl transition transform hover:-translate-y-2 group border-b-8 border-green-500">
+                    <div class="w-24 h-24 bg-green-100 text-green-600 rounded-full flex items-center justify-center text-4xl group-hover:scale-110 transition shadow-inner">
+                        <i class="fas fa-book-reader"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 text-center">2. Rangkuman Materi</h3>
+                    <p class="text-gray-500 text-center text-sm lg:text-base">Bekal ilmu memahami Teks Deskripsi.</p>
+                </button>
+
+                <!-- Menu 3 -->
+                <button onclick="navigate('petualangan')" class="glass-card p-6 rounded-3xl flex flex-col items-center justify-center gap-4 hover:shadow-xl transition transform hover:-translate-y-2 group border-b-8 border-yellow-500 relative overflow-hidden">
+                    <div class="w-24 h-24 bg-yellow-100 text-yellow-600 rounded-full flex items-center justify-center text-4xl group-hover:scale-110 transition shadow-inner pulse-animation">
+                        <i class="fas fa-map-marked-alt"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 text-center">3. Ayo Berpetualang!</h3>
+                    <p class="text-gray-500 text-center text-sm lg:text-base">Selesaikan 3 level permainan seru.</p>
+                    
+                    <!-- Progress Indicator -->
+                    <div class="w-full bg-gray-200 rounded-full h-3 mt-2 overflow-hidden">
+                        <div id="main-progress-bar" class="bg-yellow-500 h-3 rounded-full transition-all duration-1000" style="width: 0%"></div>
+                    </div>
+                    <span class="text-xs font-bold text-yellow-600 mt-1" id="main-progress-text">0% Selesai</span>
+                </button>
+
+                <!-- Menu 4 -->
+                <button onclick="navigate('asesmen')" class="glass-card p-6 rounded-3xl flex flex-col items-center justify-center gap-4 hover:shadow-xl transition transform hover:-translate-y-2 group border-b-8 border-purple-500">
+                    <div class="w-24 h-24 bg-purple-100 text-purple-600 rounded-full flex items-center justify-center text-4xl group-hover:scale-110 transition shadow-inner">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 text-center">4. Proyek Praktik</h3>
+                    <p class="text-gray-500 text-center text-sm lg:text-base">Tunjukkan kemampuanmu lewat karya.</p>
+                </button>
+
+                <!-- Menu 5 -->
+                <button onclick="navigate('tantangan-hots')" class="glass-card p-6 rounded-3xl flex flex-col items-center justify-center gap-4 hover:shadow-xl transition transform hover:-translate-y-2 group border-b-8 border-red-500">
+                    <div class="w-24 h-24 bg-red-100 text-red-600 rounded-full flex items-center justify-center text-4xl group-hover:scale-110 transition shadow-inner">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 text-center">5. Tantangan HOTS</h3>
+                    <p class="text-gray-500 text-center text-sm lg:text-base">Asah kemampuan berpikir tingkat tinggimu.</p>
+                </button>
+
+                <!-- Menu 6 & 7 (Combined row for balance) -->
+                <div class="flex flex-col sm:flex-row gap-6 h-full">
+                    <button onclick="navigate('refleksi')" class="glass-card p-6 rounded-3xl flex-1 flex flex-col items-center justify-center gap-4 hover:shadow-xl transition transform hover:-translate-y-2 group border-b-8 border-teal-500">
+                        <div class="w-20 h-20 bg-teal-100 text-teal-600 rounded-full flex items-center justify-center text-3xl group-hover:scale-110 transition shadow-inner">
+                            <i class="fas fa-lightbulb"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-800 text-center">6. Refleksi</h3>
+                    </button>
+
+                    <button onclick="navigate('penutup')" class="glass-card p-6 rounded-3xl flex-1 flex flex-col items-center justify-center gap-4 hover:shadow-xl transition transform hover:-translate-y-2 group border-b-8 border-gray-600 bg-gray-50">
+                        <div class="w-20 h-20 bg-gray-200 text-gray-600 rounded-full flex items-center justify-center text-3xl group-hover:scale-110 transition shadow-inner">
+                            <i class="fas fa-info-circle"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-800 text-center">Info Pengembang</h3>
+                    </button>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ================= PAGE: 1. TUJUAN & PANDUAN ================= -->
+        <section id="page-tujuan-panduan" class="page-transition page-hidden min-h-full">
+            <div class="max-w-5xl mx-auto glass-card p-8 lg:p-12 rounded-3xl shadow-xl">
+                <h2 class="text-4xl font-bold text-blue-600 mb-8 border-b-4 border-blue-200 pb-4 flex items-center gap-4">
+                    <i class="fas fa-bullseye bg-blue-100 p-3 rounded-xl"></i> Tujuan & Panduan
+                </h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                    <!-- Tujuan -->
+                    <div class="bg-blue-50 p-8 rounded-2xl border border-blue-200 shadow-sm relative overflow-hidden">
+                        <div class="absolute top-0 right-0 p-4 opacity-10"><i class="fas fa-flag-checkered text-8xl"></i></div>
+                        <h3 class="text-3xl font-bold text-blue-800 mb-6 flex items-center gap-3">
+                            <i class="fas fa-star text-yellow-500"></i> Tujuan Pembelajaran
+                        </h3>
+                        <p class="text-xl leading-relaxed text-gray-700 z-10 relative">
+                            Setelah menjelajahi dan menyelesaikan semua misi dalam media ini, kamu akan menjadi ahli dalam:
+                        </p>
+                        <div class="mt-6 bg-white p-6 rounded-xl shadow-md border-l-8 border-blue-500">
+                            <p class="text-2xl font-bold text-gray-800 text-center">
+                                "Mampu menentukan objek yang dideskripsikan dalam sebuah teks dengan tepat dan mandiri."
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Panduan -->
+                    <div class="bg-indigo-50 p-8 rounded-2xl border border-indigo-200 shadow-sm">
+                        <h3 class="text-3xl font-bold text-indigo-800 mb-6 flex items-center gap-3">
+                            <i class="fas fa-map text-indigo-500"></i> Panduan Penggunaan
+                        </h3>
+                        <ul class="space-y-4 text-xl text-gray-700">
+                            <li class="flex items-start gap-4">
+                                <span class="bg-indigo-200 text-indigo-800 w-8 h-8 rounded-full flex items-center justify-center font-bold shrink-0 mt-1">1</span>
+                                <p>Gunakan tombol <strong>'Menu Utama'</strong> <i class="fas fa-home text-sm"></i> di pojok kiri atas untuk kembali kapan saja.</p>
+                            </li>
+                            <li class="flex items-start gap-4">
+                                <span class="bg-indigo-200 text-indigo-800 w-8 h-8 rounded-full flex items-center justify-center font-bold shrink-0 mt-1">2</span>
+                                <p>Pelajari <strong>'Rangkuman Materi'</strong> sebelum mulai berpetualang.</p>
+                            </li>
+                            <li class="flex items-start gap-4">
+                                <span class="bg-indigo-200 text-indigo-800 w-8 h-8 rounded-full flex items-center justify-center font-bold shrink-0 mt-1">3</span>
+                                <p>Di menu <strong>'Ayo Berpetualang'</strong>, selesaikan Level 1 untuk membuka Level 2, dan seterusnya. Setiap level punya 3 tingkat kesulitan!</p>
+                            </li>
+                            <li class="flex items-start gap-4">
+                                <span class="bg-indigo-200 text-indigo-800 w-8 h-8 rounded-full flex items-center justify-center font-bold shrink-0 mt-1">4</span>
+                                <p>Sentuh tombol <strong>Layar Penuh</strong> <i class="fas fa-expand text-sm"></i> di pojok kanan atas agar tampilan lebih maksimal.</p>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= PAGE: 2. RANGKUMAN MATERI ================= -->
+        <section id="page-rangkuman-materi" class="page-transition page-hidden min-h-full">
+            <div class="max-w-5xl mx-auto glass-card p-8 lg:p-12 rounded-3xl shadow-xl">
+                <h2 class="text-4xl font-bold text-green-600 mb-8 border-b-4 border-green-200 pb-4 flex items-center gap-4">
+                    <i class="fas fa-book-reader bg-green-100 p-3 rounded-xl"></i> Rangkuman Materi
+                </h2>
+
+                <div class="space-y-8">
+                    <!-- Concept 1 -->
+                    <div class="bg-white p-8 rounded-2xl shadow-sm border-l-8 border-green-500">
+                        <h3 class="text-3xl font-bold text-gray-800 mb-4">Apa itu Objek dalam Teks Deskripsi?</h3>
+                        <p class="text-xl text-gray-700 leading-relaxed mb-4">
+                            Teks deskripsi adalah teks yang menggambarkan suatu <strong>objek</strong>, tempat, atau peristiwa secara rinci sehingga pembaca seolah-olah melihat, mendengar, atau merasakan sendiri apa yang dideskripsikan.
+                        </p>
+                        <div class="bg-green-50 p-4 rounded-xl inline-block">
+                            <p class="text-xl font-medium text-green-800">
+                                <i class="fas fa-lightbulb text-yellow-500 mr-2"></i>
+                                <strong>Objek</strong> adalah benda, orang, tempat, atau hal yang menjadi <strong>topik utama</strong> pembicaraan dalam teks tersebut.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Concept 2 -->
+                    <div class="bg-white p-8 rounded-2xl shadow-sm border-l-8 border-teal-500">
+                        <h3 class="text-3xl font-bold text-gray-800 mb-4">Bagaimana Cara Menentukan Objek?</h3>
+                        <p class="text-xl text-gray-700 leading-relaxed mb-6">
+                            Untuk menemukan objek yang sedang dibicarakan, kamu bisa menggunakan jurus rahasia detektif kata:
+                        </p>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                            <div class="bg-teal-50 p-6 rounded-xl text-center border border-teal-100">
+                                <div class="w-16 h-16 mx-auto bg-teal-200 text-teal-700 rounded-full flex items-center justify-center text-2xl mb-4 font-bold">1</div>
+                                <h4 class="font-bold text-xl mb-2">Baca Keseluruhan</h4>
+                                <p class="text-gray-600">Baca teks dari awal sampai akhir dengan cermat.</p>
+                            </div>
+                            <div class="bg-teal-50 p-6 rounded-xl text-center border border-teal-100">
+                                <div class="w-16 h-16 mx-auto bg-teal-200 text-teal-700 rounded-full flex items-center justify-center text-2xl mb-4 font-bold">2</div>
+                                <h4 class="font-bold text-xl mb-2">Cari Kata Kunci</h4>
+                                <p class="text-gray-600">Perhatikan kata atau benda apa yang <strong>paling sering diulang</strong> sebutannya.</p>
+                            </div>
+                            <div class="bg-teal-50 p-6 rounded-xl text-center border border-teal-100">
+                                <div class="w-16 h-16 mx-auto bg-teal-200 text-teal-700 rounded-full flex items-center justify-center text-2xl mb-4 font-bold">3</div>
+                                <h4 class="font-bold text-xl mb-2">Ajukan Pertanyaan</h4>
+                                <p class="text-gray-600">Tanyakan: <em>"Teks ini sebenarnya sedang menceritakan tentang apa/siapa?"</em></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Example -->
+                    <div class="bg-yellow-50 p-8 rounded-2xl shadow-sm border border-yellow-200">
+                        <h3 class="text-2xl font-bold text-yellow-800 mb-4"><i class="fas fa-search text-yellow-600"></i> Contoh Analisis Detektif</h3>
+                        <blockquote class="text-xl italic text-gray-700 border-l-4 border-yellow-400 pl-4 py-2 mb-4 bg-white rounded-r-lg">
+                            "Kucingku bernama Si Belang. Bulunya perpaduan warna hitam, putih, dan sedikit oren. Matanya bulat berwarna hijau cerah yang menyala saat gelap. Ia sangat suka bermanja-manja dan tidur di pangkuanku."
+                        </blockquote>
+                        <p class="text-xl text-gray-800">
+                            <strong>Hasil Analisis:</strong> Teks di atas menceritakan tentang ciri-ciri fisik dan sifat seekor kucing. Jadi, <strong>objek yang dideskripsikan adalah Kucing (Si Belang).</strong>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= PAGE: 3. AYO BERPETUALANG (MENU LEVEL) ================= -->
+        <section id="page-petualangan" class="page-transition page-hidden min-h-full flex flex-col items-center">
+            <h2 class="text-4xl lg:text-5xl font-bold text-yellow-600 mb-4 font-comic text-center drop-shadow-sm">Peta Petualangan Detektif</h2>
+            <p class="text-xl text-gray-600 mb-10 text-center max-w-2xl bg-white/50 p-4 rounded-xl">Selesaikan misi secara berurutan. Kuasai Level 1 untuk membuka kunci Level 2, dan seterusnya!</p>
+
+            <!-- Map Layout -->
+            <div class="relative w-full max-w-4xl mx-auto flex flex-col md:flex-row justify-between items-center gap-12 p-8 bg-white/40 rounded-3xl backdrop-blur-sm border-2 border-white/50 shadow-2xl">
+                
+                <!-- Connection Line (Visual only, behind levels) -->
+                <div class="absolute top-1/2 left-[10%] right-[10%] h-4 bg-gray-300 rounded-full -translate-y-1/2 hidden md:block z-0">
+                    <div id="path-progress" class="h-full bg-yellow-400 rounded-full transition-all duration-1000 w-0"></div>
+                </div>
+
+                <!-- Level 1 Node -->
+                <div id="level-1-node" class="level-node unlocked flex flex-col items-center z-10 w-full md:w-1/3">
+                    <button onclick="openLevel(1)" class="w-32 h-32 lg:w-40 lg:h-40 bg-yellow-400 border-8 border-white rounded-full flex flex-col items-center justify-center shadow-xl hover:bg-yellow-300 transform transition">
+                        <i class="fas fa-tree text-5xl text-white mb-1"></i>
+                        <span class="text-white font-bold text-xl">Level 1</span>
+                    </button>
+                    <div class="mt-4 bg-white px-4 py-2 rounded-xl shadow font-bold text-center w-full">
+                        <p class="text-gray-800">Taman Benda</p>
+                        <div class="flex justify-center gap-2 mt-2">
+                            <i id="star-l1-1" class="far fa-star text-yellow-500 text-lg"></i>
+                            <i id="star-l1-2" class="far fa-star text-yellow-500 text-lg"></i>
+                            <i id="star-l1-3" class="far fa-star text-yellow-500 text-lg"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Level 2 Node -->
+                <div id="level-2-node" class="level-node locked flex flex-col items-center z-10 w-full md:w-1/3">
+                    <button onclick="openLevel(2)" id="btn-level-2" class="w-32 h-32 lg:w-40 lg:h-40 bg-orange-400 border-8 border-white rounded-full flex flex-col items-center justify-center shadow-xl hover:bg-orange-300 transform transition" disabled>
+                        <i class="fas fa-city text-5xl text-white mb-1"></i>
+                        <span class="text-white font-bold text-xl">Level 2</span>
+                        <i class="fas fa-lock absolute text-white/50 text-6xl"></i>
+                    </button>
+                    <div class="mt-4 bg-white px-4 py-2 rounded-xl shadow font-bold text-center w-full">
+                        <p class="text-gray-800">Kota Tempat</p>
+                        <div class="flex justify-center gap-2 mt-2">
+                            <i id="star-l2-1" class="far fa-star text-yellow-500 text-lg"></i>
+                            <i id="star-l2-2" class="far fa-star text-yellow-500 text-lg"></i>
+                            <i id="star-l2-3" class="far fa-star text-yellow-500 text-lg"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Level 3 Node -->
+                <div id="level-3-node" class="level-node locked flex flex-col items-center z-10 w-full md:w-1/3">
+                    <button onclick="openLevel(3)" id="btn-level-3" class="w-32 h-32 lg:w-40 lg:h-40 bg-red-500 border-8 border-white rounded-full flex flex-col items-center justify-center shadow-xl hover:bg-red-400 transform transition" disabled>
+                        <i class="fas fa-users text-5xl text-white mb-1"></i>
+                        <span class="text-white font-bold text-xl">Level 3</span>
+                        <i class="fas fa-lock absolute text-white/50 text-6xl"></i>
+                    </button>
+                    <div class="mt-4 bg-white px-4 py-2 rounded-xl shadow font-bold text-center w-full">
+                        <p class="text-gray-800">Pulau Tokoh</p>
+                        <div class="flex justify-center gap-2 mt-2">
+                            <i id="star-l3-1" class="far fa-star text-yellow-500 text-lg"></i>
+                            <i id="star-l3-2" class="far fa-star text-yellow-500 text-lg"></i>
+                            <i id="star-l3-3" class="far fa-star text-yellow-500 text-lg"></i>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            
+            <div id="all-clear-badge" class="hidden mt-10 animate-bounce">
+                <span class="bg-yellow-400 text-yellow-900 px-8 py-3 rounded-full font-bold text-2xl shadow-lg border-4 border-white">
+                    <i class="fas fa-trophy mr-2"></i> Kamu telah menyelesaikan semua petualangan!
+                </span>
+            </div>
+        </section>
+
+        <!-- ================= GAMEPLAY INTERFACE ================= -->
+        <section id="page-gameplay" class="page-transition page-hidden min-h-full flex flex-col">
+            
+            <div class="bg-white rounded-3xl shadow-xl overflow-hidden flex-grow flex flex-col">
+                <!-- Header Game -->
+                <div class="bg-gray-800 text-white p-4 flex justify-between items-center border-b-4 border-yellow-500">
+                    <div class="flex items-center gap-4">
+                        <button onclick="navigate('petualangan')" class="bg-gray-700 hover:bg-gray-600 p-3 rounded-xl transition">
+                            <i class="fas fa-arrow-left"></i> Peta
+                        </button>
+                        <h2 id="game-title" class="text-2xl lg:text-3xl font-bold font-comic">Level 1: Mudah</h2>
+                    </div>
+                    <div class="flex gap-2" id="difficulty-indicators">
+                        <!-- Filled by JS based on current challenge -->
+                    </div>
+                </div>
+
+                <!-- Game Content Area -->
+                <div class="p-6 lg:p-10 flex-grow flex flex-col md:flex-row gap-8 bg-gray-50">
+                    
+                    <!-- Text Area (Left) -->
+                    <div class="md:w-1/2 flex flex-col bg-white rounded-2xl p-6 shadow-md border border-gray-200">
+                        <h3 class="text-xl font-bold text-gray-500 mb-4 flex items-center gap-2 border-b pb-2">
+                            <i class="fas fa-file-alt"></i> Baca Teks Ini
+                        </h3>
+                        <div class="flex-grow overflow-y-auto pr-4 custom-scrollbar">
+                            <p id="game-text-content" class="text-2xl leading-relaxed text-gray-800 font-medium">
+                                <!-- Text populated by JS -->
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Question & Options Area (Right) -->
+                    <div class="md:w-1/2 flex flex-col justify-center">
+                        <div class="bg-blue-50 rounded-2xl p-6 lg:p-8 shadow-md border-2 border-blue-200">
+                            <h3 class="text-2xl font-bold text-blue-800 mb-6 flex items-start gap-3">
+                                <i class="fas fa-question-circle text-3xl text-blue-500 mt-1"></i>
+                                <span id="game-question">Apa objek yang dideskripsikan pada teks di samping?</span>
+                            </h3>
+                            
+                            <div id="game-options" class="flex flex-col gap-4">
+                                <!-- Options populated by JS -->
+                                <!-- Example format: <button class="w-full text-left bg-white p-4 rounded-xl border-2 border-gray-300 hover:border-blue-500 hover:bg-blue-50 text-xl transition font-medium">A. Option</button> -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Result Overlay Modal (Hidden by default) -->
+            <div id="result-overlay" class="absolute inset-0 bg-black/60 backdrop-blur-sm z-50 hidden items-center justify-center">
+                <div class="bg-white p-8 lg:p-12 rounded-3xl shadow-2xl max-w-lg w-full mx-4 text-center transform scale-95 transition-transform duration-300" id="result-modal-content">
+                    
+                    <div id="result-icon-container" class="w-24 h-24 mx-auto rounded-full flex items-center justify-center text-5xl mb-6">
+                        <!-- Icon injected by JS -->
+                    </div>
+                    
+                    <h2 id="result-title" class="text-3xl font-bold mb-2"></h2>
+                    <p id="result-message" class="text-xl text-gray-600 mb-8"></p>
+                    
+                    <div class="flex flex-col gap-3">
+                        <button id="btn-next-challenge" onclick="nextChallenge()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-4 rounded-xl text-xl shadow-lg transition hidden">
+                            Lanjut Tantangan <i class="fas fa-arrow-right ml-2"></i>
+                        </button>
+                        <button id="btn-retry-challenge" onclick="retryChallenge()" class="w-full bg-yellow-500 hover:bg-yellow-600 text-white font-bold py-4 rounded-xl text-xl shadow-lg transition hidden">
+                            Coba Lagi <i class="fas fa-redo ml-2"></i>
+                        </button>
+                        <button id="btn-back-map" onclick="navigate('petualangan')" class="w-full bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold py-4 rounded-xl text-xl transition">
+                            Kembali ke Peta
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= PAGE: 4. ASESMEN SUMATIF (PROYEK) ================= -->
+        <section id="page-asesmen" class="page-transition page-hidden min-h-full">
+             <div class="max-w-4xl mx-auto glass-card p-8 lg:p-12 rounded-3xl shadow-xl border-t-8 border-purple-500">
+                <h2 class="text-4xl font-bold text-purple-700 mb-6 flex items-center gap-4">
+                    <i class="fas fa-tools bg-purple-100 p-3 rounded-xl"></i> Proyek Praktik: "Detektif Benda Kesayangan"
+                </h2>
+                
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 mb-6">
+                    <p class="text-xl text-gray-700 leading-relaxed">
+                        Saatnya membuktikan kemampuanmu! Kamu akan membuat teks deskripsi teka-teki. Biarkan temanmu yang menebak objek apa yang kamu deskripsikan.
+                    </p>
+                </div>
+
+                <div class="space-y-6">
+                    <div class="flex gap-4 items-start">
+                        <div class="bg-purple-600 text-white w-10 h-10 rounded-full flex items-center justify-center font-bold text-xl shrink-0 mt-1">1</div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-gray-800 mb-2">Pilih Objek Rahasia</h3>
+                            <p class="text-lg text-gray-600">Pilih satu benda kesayanganmu (misal: tas, jam tangan, hewan peliharaan, atau mainan). Jangan sebutkan nama bendanya!</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex gap-4 items-start">
+                        <div class="bg-purple-600 text-white w-10 h-10 rounded-full flex items-center justify-center font-bold text-xl shrink-0 mt-1">2</div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-gray-800 mb-2">Tulis Dekripsi</h3>
+                            <p class="text-lg text-gray-600">Tuliskan ciri-ciri fisiknya (warna, bentuk, ukuran), sifatnya (jika hewan), atau fungsinya di secarik kertas. Buatlah serinci mungkin agar terbayang di pikiran.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-4 items-start">
+                        <div class="bg-purple-600 text-white w-10 h-10 rounded-full flex items-center justify-center font-bold text-xl shrink-0 mt-1">3</div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-gray-800 mb-2">Presentasi & Tebak-tebakan</h3>
+                            <p class="text-lg text-gray-600">Bacakan hasil tulisanmu di depan kelas. Minta teman-temanmu untuk <strong>menentukan objek</strong> apa yang sedang kamu deskripsikan berdasarkan ciri-ciri yang kamu bacakan.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-10 bg-purple-50 p-6 rounded-xl border border-purple-200 text-center">
+                    <i class="fas fa-clipboard-check text-4xl text-purple-400 mb-2"></i>
+                    <p class="text-xl font-medium text-purple-800">Guru akan menilaimu dari kerincian deskripsi dan keberhasilan teman dalam menebak objekmu.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= PAGE: 5. TANTANGAN HOTS ================= -->
+        <section id="page-tantangan-hots" class="page-transition page-hidden min-h-full">
+             <div class="max-w-4xl mx-auto glass-card p-8 lg:p-12 rounded-3xl shadow-xl border-t-8 border-red-500">
+                <h2 class="text-4xl font-bold text-red-700 mb-6 flex items-center gap-4">
+                    <i class="fas fa-brain bg-red-100 p-3 rounded-xl"></i> Tantangan HOTS (High Order Thinking Skills)
+                </h2>
+                
+                <div class="bg-white p-8 rounded-2xl shadow-md border border-gray-200 mb-8">
+                    <p class="text-lg text-gray-500 uppercase font-bold tracking-wider mb-2">Baca Cerita Berikut:</p>
+                    <div class="bg-gray-50 p-6 rounded-xl border-l-4 border-red-400 font-medium text-xl leading-relaxed text-gray-800">
+                        "Setiap pagi, Pak Budi selalu mengelap benda itu dengan kain halus. Benda itu memiliki roda dua yang besar dengan jari-jari besi yang mengkilap. Warnanya merah marun yang elegan, dengan sadel kulit berwarna cokelat tua yang tampak klasik. Di bagian depan, terdapat keranjang anyaman yang sering digunakan Pak Budi untuk menaruh sayuran sepulang dari pasar. Suaranya 'kring-kring' nyaring saat Pak Budi menyapa tetangga. Benda ini merupakah warisan dari kakeknya yang masih sangat terawat."
+                    </div>
+                </div>
+
+                <div class="space-y-6">
+                    <h3 class="text-2xl font-bold text-gray-800">Pertanyaan Uraian:</h3>
+                    
+                    <div class="bg-red-50 p-6 rounded-xl border border-red-100">
+                        <p class="text-xl font-bold text-red-800 mb-4">1. Berdasarkan teks cerita di atas, analisislah benda apa yang sebenarnya menjadi objek deskripsi! Berikan 3 (tiga) bukti kalimat dari teks yang mendukung jawabanmu.</p>
+                        <textarea class="w-full p-4 rounded-xl border-2 border-gray-300 focus:border-red-500 outline-none text-lg resize-none h-40" placeholder="Ketik jawaban analisismu di sini... (Jawaban ini untuk latihan mandiri atau ditunjukkan ke guru)"></textarea>
+                    </div>
+
+                    <div class="bg-red-50 p-6 rounded-xl border border-red-100">
+                        <p class="text-xl font-bold text-red-800 mb-4">2. Mengapa penulis lebih memilih mendeskripsikan ciri-cirinya secara rinci daripada langsung menyebutkan nama benda tersebut di awal kalimat? Apa efeknya bagi pembaca?</p>
+                        <textarea class="w-full p-4 rounded-xl border-2 border-gray-300 focus:border-red-500 outline-none text-lg resize-none h-40" placeholder="Ketik pendapatmu di sini..."></textarea>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= PAGE: 6. REFLEKSI ================= -->
+        <section id="page-refleksi" class="page-transition page-hidden min-h-full">
+            <div class="max-w-4xl mx-auto glass-card p-8 lg:p-12 rounded-3xl shadow-xl border-t-8 border-teal-500 text-center">
+                <h2 class="text-4xl font-bold text-teal-700 mb-8 flex justify-center items-center gap-4">
+                    <i class="fas fa-lightbulb bg-teal-100 p-3 rounded-xl"></i> Refleksi Pembelajaran
+                </h2>
+                
+                <i class="fas fa-thought-bubble text-6xl text-teal-300 mb-6"></i>
+                
+                <p class="text-2xl text-gray-700 mb-10 leading-relaxed">
+                    Setelah menyelesaikan petualangan mencari objek dalam teks deskripsi, bagaimana perasaanmu hari ini? Sentuh emoji yang mewakili perasaanmu!
+                </p>
+
+                <div class="flex justify-center gap-8 mb-10">
+                    <button class="emoji-btn hover:scale-125 transition transform duration-200 focus:outline-none" onclick="selectEmoji(this, 'sangat-senang')">
+                        <div class="text-7xl">🤩</div>
+                        <p class="mt-2 font-bold text-gray-600">Sangat Senang & Paham</p>
+                    </button>
+                    <button class="emoji-btn hover:scale-125 transition transform duration-200 focus:outline-none" onclick="selectEmoji(this, 'senang')">
+                        <div class="text-7xl">😊</div>
+                        <p class="mt-2 font-bold text-gray-600">Senang & Cukup Paham</p>
+                    </button>
+                    <button class="emoji-btn hover:scale-125 transition transform duration-200 focus:outline-none" onclick="selectEmoji(this, 'bingung')">
+                        <div class="text-7xl">🤔</div>
+                        <p class="mt-2 font-bold text-gray-600">Masih Bingung Sedikit</p>
+                    </button>
+                </div>
+
+                <div id="refleksi-feedback" class="hidden bg-teal-50 p-6 rounded-xl border border-teal-200 mt-6">
+                    <p class="text-xl font-bold text-teal-800" id="refleksi-text-feedback">Terima kasih atas refleksimu! Terus semangat belajar!</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= PAGE: PENUTUP (INFO PENGEMBANG) ================= -->
+        <section id="page-penutup" class="page-transition page-hidden min-h-full flex items-center justify-center">
+             <div class="max-w-3xl mx-auto glass-card p-8 lg:p-12 rounded-3xl shadow-2xl border-t-8 border-gray-700 text-center relative overflow-hidden">
+                
+                <div class="absolute -top-20 -left-20 w-64 h-64 bg-gray-200 rounded-full opacity-50 blur-3xl"></div>
+                <div class="absolute -bottom-20 -right-20 w-64 h-64 bg-primary rounded-full opacity-20 blur-3xl"></div>
+
+                <h2 class="text-4xl font-bold text-gray-800 mb-8 font-comic relative z-10">Tentang Pengembang</h2>
+                
+                <div class="flex flex-col md:flex-row items-center gap-10 relative z-10 mb-8">
+                    <!-- Developer Photo Placeholder -->
+                    <div class="w-48 h-48 rounded-full border-8 border-gray-100 shadow-xl overflow-hidden shrink-0 mx-auto md:mx-0">
+                         <img src="https://placehold.co/300x300/4F46E5/FFFFFF?text=Foto+Guru" alt="Ananda, S.Pd." class="w-full h-full object-cover">
+                    </div>
+                    
+                    <div class="text-left bg-white/60 p-6 rounded-2xl">
+                        <h3 class="text-3xl font-bold text-gray-900 mb-2">Ananda, S.Pd.</h3>
+                        <p class="text-xl text-primary font-bold mb-4"><i class="fas fa-school mr-2"></i> SMPN 3 Geleo Asa</p>
+                        <p class="text-lg text-gray-700 italic">"Pendidikan adalah senjata paling mematikan di dunia, karena dengan pendidikan, Anda dapat mengubah dunia." - Nelson Mandela</p>
+                    </div>
+                </div>
+
+                <div class="bg-gray-100 p-6 rounded-xl text-left relative z-10">
+                    <h4 class="font-bold text-gray-700 text-xl border-b border-gray-300 pb-2 mb-3"><i class="fas fa-link mr-2"></i> Referensi:</h4>
+                    <ul class="list-disc list-inside text-gray-600 space-y-1">
+                        <li>Buku Paket Bahasa Indonesia SMP Kelas VII, Kemendikbudristek.</li>
+                        <li>Capaian Pembelajaran Kurikulum Merdeka (Fase D).</li>
+                        <li>Ikon oleh FontAwesome, Styling dengan Tailwind CSS.</li>
+                    </ul>
+                </div>
+
+                <button onclick="navigate('home-menu')" class="mt-10 bg-gray-800 hover:bg-gray-900 text-white px-8 py-3 rounded-xl font-bold text-xl transition shadow-lg relative z-10">
+                    Kembali ke Menu Utama
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Custom Message Box to replace Alert -->
+    <div id="message-box" class="fixed inset-0 bg-black/50 hidden items-center justify-center z-[100] backdrop-blur-sm">
+        <div class="bg-white p-8 rounded-2xl shadow-2xl max-w-sm w-full mx-4 text-center transform transition-transform scale-95" id="msg-box-content">
+            <div id="msg-icon" class="text-5xl mb-4"></div>
+            <h3 id="msg-title" class="text-2xl font-bold mb-2"></h3>
+            <p id="msg-text" class="text-lg text-gray-600 mb-6"></p>
+            <button onclick="closeMessageBox()" class="bg-primary hover:bg-indigo-700 text-white font-bold py-3 px-8 rounded-xl w-full">OK</button>
+        </div>
+    </div>
+
+    <script>
+        // --- State Management ---
+        let playerData = {
+            name: "",
+            school: ""
+        };
+
+        let progressData = {
+            level1: { mud: false, sdg: false, slt: false }, // mudah, sedang, sulit
+            level2: { mud: false, sdg: false, slt: false },
+            level3: { mud: false, sdg: false, slt: false }
+        };
+
+        // --- Game Content Data ---
+        // Challenge structure for text description object identification
+        const gameData = {
+            1: { // Level 1: Benda
+                mud: {
+                    text: "Bentuknya persegi panjang, terbuat dari kayu, dan permukaannya datar. Memiliki empat kaki penyangga. Di atasnya sering digunakan untuk meletakkan buku, alat tulis, dan komputer untuk belajar.",
+                    question: "Objek apa yang dideskripsikan pada teks di atas?",
+                    options: ["Kursi", "Meja Belajar", "Lemari", "Papan Tulis"],
+                    correct: 1 // index of correct option
+                },
+                sdg: {
+                    text: "Benda ini berbentuk tabung silinder kecil. Di dalamnya terdapat cairan pekat beraneka warna. Untuk menggunakannya, kita harus memutar bagian bawahnya agar bagian isinya keluar. Sangat berguna untuk mewarnai bibir agar tidak pucat.",
+                    question: "Objek apakah yang dimaksud dalam deskripsi tersebut?",
+                    options: ["Pensil Warna", "Spidol", "Lipstik", "Krayon"],
+                    correct: 2
+                },
+                slt: {
+                    text: "Rangkanya terbuat dari paduan logam ringan namun kokoh. Memiliki dua roda ramping yang dilapisi karet tipis bergigi. Pada bagian tengah stang, terpasang layar digital kecil penunjuk kecepatan. Benda ini sangat mengandalkan tenaga kayuhan kaki manusia untuk melaju membelah angin pagi.",
+                    question: "Objek spesifik apa yang digambarkan dalam teks?",
+                    options: ["Sepeda Motor", "Kursi Roda", "Sepeda Balap", "Skuter"],
+                    correct: 2
+                }
+            },
+            2: { // Level 2: Tempat
+                mud: {
+                    text: "Ruangan ini dipenuhi rak-rak tinggi yang tersusun rapi. Di setiap rak, berjajar ribuan kertas berjilid yang memuat lautan ilmu. Suasananya sangat hening, hanya terdengar suara lembaran kertas yang dibalik atau langkah kaki perlahan.",
+                    question: "Tempat apa yang sedang dideskripsikan?",
+                    options: ["Toko Buku", "Perpustakaan", "Ruang Kelas", "Museum"],
+                    correct: 1
+                },
+                sdg: {
+                    text: "Hamparan pasir putihnya terasa lembut membelai telapak kaki. Sejauh mata memandang, tampak gulungan air biru yang berkejaran menabrak karang, menghasilkan buih putih yang cantik. Hembusan angin kencang membawa aroma garam yang khas, mengeringkan daun-daun nyiur yang melambai di pinggiran.",
+                    question: "Objek tempat yang dideskripsikan adalah...",
+                    options: ["Danau", "Sungai", "Pegunungan", "Pantai"],
+                    correct: 3
+                },
+                slt: {
+                    text: "Bangunan kuno ini berdiri megah terbuat dari susunan balok batu andesit berukir. Strukturnya berundak-undak, semakin ke atas semakin mengecil. Pada tingkat-tingkatnya, terdapat lorong-lorong panjang dengan relief cerita di dindingnya. Di puncaknya, terdapat stupa induk berukuran besar yang dikelilingi stupa-stupa kecil berlubang.",
+                    question: "Berdasarkan ciri-cirinya, tempat bersejarah apa yang menjadi objek deskripsi?",
+                    options: ["Candi Borobudur", "Candi Prambanan", "Keraton", "Masjid Demak"],
+                    correct: 0
+                }
+            },
+            3: { // Level 3: Tokoh/Orang
+                mud: {
+                    text: "Beliau sudah berumur senja, terlihat dari rambutnya yang kini memutih sepenuhnya. Kerutan di wajahnya menyimpan banyak pengalaman. Meskipun begitu, senyumnya selalu hangat menyapa. Tangan keriputnya masih cekatan merajut benang menjadi syal yang indah.",
+                    question: "Siapakah tokoh yang mungkin dideskripsikan di atas?",
+                    options: ["Seorang Bayi", "Seorang Nenek", "Seorang Guru Muda", "Seorang Atlet"],
+                    correct: 1
+                },
+                sdg: {
+                    text: "Pria ini memiliki tubuh atletis yang tinggi tegap. Matanya tajam mengawasi keadaan sekitar. Ia mengenakan seragam kebanggaan berwarna cokelat yang rapi, lengkap dengan topi mut mut dan lencana di dada kirinya. Sebuah peluit perak selalu menggantung di lehernya siap ditiup saat mengatur jalanan.",
+                    question: "Objek profesi/tokoh yang digambarkan adalah...",
+                    options: ["Tentara", "Pilot", "Polisi Lalu Lintas", "Satpam"],
+                    correct: 2
+                },
+                slt: {
+                    text: "Gadis cilik itu berdiri ragu di depan kelas. Rambut ikalnya dikepang dua rapi dengan pita merah. Matanya yang bulat tampak gelisah menatap ujung sepatu ketsnya yang sedikit kotor. Jari-jari mungilnya saling bertautan erat, meremas ujung rok merahnya, sementara keringat dingin mulai sebesar biji jagung muncul di pelipisnya saat Bu Guru memanggil namanya.",
+                    question: "Apa fokus utama/objek yang sedang dideskripsikan oleh penulis pada teks tersebut?",
+                    options: ["Baju dan sepatu gadis tersebut", "Suasana kelas yang menegangkan", "Penampilan dan perasaan gugup gadis cilik", "Bu Guru yang sedang memanggil"],
+                    correct: 2
+                }
+            }
+        };
+
+        // --- Current Game Session Variables ---
+        let currentLevel = 1;
+        let currentDifficulty = 'mud'; // mud, sdg, slt
+        const difficultyOrder = ['mud', 'sdg', 'slt'];
+        const difficultyNames = { 'mud': 'Mudah', 'sdg': 'Sedang', 'slt': 'Sulit' };
+        
+        // --- Navigation Functions ---
+        function navigate(pageId) {
+            // Hide all pages
+            document.querySelectorAll('.page-transition').forEach(el => {
+                el.classList.remove('page-active');
+                el.classList.add('page-hidden');
+            });
+
+            // Show target page
+            const target = document.getElementById(`page-${pageId}`);
+            if(target) {
+                target.classList.remove('page-hidden');
+                target.classList.add('page-active');
+            }
+
+            // Manage Header visibility
+            const header = document.getElementById('main-header');
+            if(pageId === 'welcome') {
+                header.classList.add('hidden');
+            } else {
+                header.classList.remove('hidden');
+                updateAdventureMap(); // Always refresh map UI when navigating anywhere in case of progress
+            }
+        }
+
+        // --- Core Functions ---
+        function startJourney() {
+            const nameInput = document.getElementById('input-name').value.trim();
+            const schoolInput = document.getElementById('input-school').value.trim();
+            const errorMsg = document.getElementById('welcome-error');
+
+            if(nameInput === '' || schoolInput === '') {
+                errorMsg.classList.remove('hidden');
+                // Simple shake animation
+                const container = errorMsg.parentElement;
+                container.style.transform = 'translateX(-10px)';
+                setTimeout(() => container.style.transform = 'translateX(10px)', 100);
+                setTimeout(() => container.style.transform = 'translateX(-10px)', 200);
+                setTimeout(() => container.style.transform = 'translateX(0)', 300);
+                return;
+            }
+
+            errorMsg.classList.add('hidden');
+            playerData.name = nameInput;
+            playerData.school = schoolInput;
+            
+            document.getElementById('display-name').textContent = playerData.name;
+            navigate('home-menu');
+        }
+
+        function toggleFullscreen() {
+            const icon = document.getElementById('fullscreen-icon');
+            if (!document.fullscreenElement) {
+                document.documentElement.requestFullscreen().catch((err) => {
+                    showMessage("Error", "Gagal mengaktifkan layar penuh.", "error");
+                });
+                icon.classList.remove('fa-expand');
+                icon.classList.add('fa-compress');
+            } else {
+                if (document.exitFullscreen) {
+                    document.exitFullscreen();
+                    icon.classList.remove('fa-compress');
+                    icon.classList.add('fa-expand');
+                }
+            }
+        }
+
+        // --- Custom Message Box ---
+        function showMessage(title, text, type = 'info') {
+            const box = document.getElementById('message-box');
+            const content = document.getElementById('msg-box-content');
+            const titleEl = document.getElementById('msg-title');
+            const textEl = document.getElementById('msg-text');
+            const iconEl = document.getElementById('msg-icon');
+
+            titleEl.textContent = title;
+            textEl.textContent = text;
+            
+            iconEl.className = 'text-5xl mb-4'; // reset
+            if(type === 'error') {
+                iconEl.classList.add('fas', 'fa-times-circle', 'text-red-500');
+            } else if(type === 'success') {
+                iconEl.classList.add('fas', 'fa-check-circle', 'text-green-500');
+            } else {
+                iconEl.classList.add('fas', 'fa-info-circle', 'text-blue-500');
+            }
+
+            box.classList.remove('hidden');
+            box.classList.add('flex');
+            // Animate in
+            setTimeout(() => content.classList.remove('scale-95'), 10);
+        }
+
+        function closeMessageBox() {
+            const box = document.getElementById('message-box');
+            const content = document.getElementById('msg-box-content');
+            content.classList.add('scale-95');
+            setTimeout(() => {
+                box.classList.add('hidden');
+                box.classList.remove('flex');
+            }, 200); // match transition duration
+        }
+
+        // --- Adventure & Map Logic ---
+        function updateAdventureMap() {
+            let totalChallenges = 9;
+            let completedChallenges = 0;
+
+            // Check Level 1 completion to unlock Level 2
+            let l1Complete = progressData.level1.mud && progressData.level1.sdg && progressData.level1.slt;
+            if (l1Complete) {
+                const node2 = document.getElementById('level-2-node');
+                const btn2 = document.getElementById('btn-level-2');
+                node2.classList.remove('locked');
+                node2.classList.add('unlocked');
+                btn2.disabled = false;
+                btn2.querySelector('.fa-lock').classList.add('hidden');
+            }
+
+            // Check Level 2 completion to unlock Level 3
+            let l2Complete = progressData.level2.mud && progressData.level2.sdg && progressData.level2.slt;
+            if (l2Complete) {
+                const node3 = document.getElementById('level-3-node');
+                const btn3 = document.getElementById('btn-level-3');
+                node3.classList.remove('locked');
+                node3.classList.add('unlocked');
+                btn3.disabled = false;
+                btn3.querySelector('.fa-lock').classList.add('hidden');
+            }
+
+            // Update Stars and count completion
+            const levels = [1, 2, 3];
+            const diffKeys = ['mud', 'sdg', 'slt'];
+            
+            levels.forEach(lvl => {
+                let lvlData = progressData[`level${lvl}`];
+                diffKeys.forEach((diff, index) => {
+                    if (lvlData[diff]) {
+                        completedChallenges++;
+                        const starIcon = document.getElementById(`star-l${lvl}-${index+1}`);
+                        if(starIcon) {
+                            starIcon.classList.remove('far');
+                            starIcon.classList.add('fas'); // Fill star
+                        }
+                    }
+                });
+            });
+
+            // Update Map Progress Line (Visual)
+            const pathProgress = document.getElementById('path-progress');
+            if(pathProgress) {
+                if(l2Complete) pathProgress.style.width = '100%';
+                else if (l1Complete) pathProgress.style.width = '50%';
+                else pathProgress.style.width = '0%';
+            }
+
+            // Update Main Menu Progress Bar
+            let progressPercent = Math.round((completedChallenges / totalChallenges) * 100);
+            const mainBar = document.getElementById('main-progress-bar');
+            const mainText = document.getElementById('main-progress-text');
+            if(mainBar && mainText) {
+                mainBar.style.width = `${progressPercent}%`;
+                mainText.textContent = `${progressPercent}% Selesai`;
+            }
+
+            // Show All Clear Badge
+            if(completedChallenges === totalChallenges) {
+                document.getElementById('all-clear-badge').classList.remove('hidden');
+            }
+        }
+
+        function openLevel(levelNum) {
+            currentLevel = levelNum;
+            // Find lowest incomplete difficulty for this level
+            const lvlData = progressData[`level${levelNum}`];
+            currentDifficulty = 'mud';
+            if(lvlData.mud) currentDifficulty = 'sdg';
+            if(lvlData.mud && lvlData.sdg) currentDifficulty = 'slt';
+            
+            // If all done in this level, just show 'slt' (or let them replay)
+            
+            loadChallenge();
+            navigate('gameplay');
+        }
+
+        function loadChallenge() {
+            const data = gameData[currentLevel][currentDifficulty];
+            
+            // Update Headers
+            document.getElementById('game-title').textContent = `Level ${currentLevel}: ${difficultyNames[currentDifficulty]}`;
+            
+            // Update difficulty indicators (dots)
+            const diffContainer = document.getElementById('difficulty-indicators');
+            diffContainer.innerHTML = '';
+            
+            let diffIndex = difficultyOrder.indexOf(currentDifficulty);
+            for(let i=0; i<3; i++) {
+                let dotClass = "w-4 h-4 rounded-full bg-gray-500 border border-gray-400"; // default grey
+                
+                // Color completed dots or current dot based on difficulty level
+                if (i <= diffIndex) {
+                    if(i === 0) dotClass = "w-4 h-4 rounded-full bg-green-500 border-2 border-white shadow-sm"; // Mud
+                    if(i === 1) dotClass = "w-4 h-4 rounded-full bg-yellow-500 border-2 border-white shadow-sm"; // Sdg
+                    if(i === 2) dotClass = "w-4 h-4 rounded-full bg-red-500 border-2 border-white shadow-sm"; // Slt
+                }
+                
+                diffContainer.innerHTML += `<div class="${dotClass}" title="${difficultyNames[difficultyOrder[i]]}"></div>`;
+            }
+
+            // Set Text Content
+            document.getElementById('game-text-content').textContent = data.text;
+            document.getElementById('game-question').textContent = data.question;
+            
+            // Render Options
+            const optionsContainer = document.getElementById('game-options');
+            optionsContainer.innerHTML = '';
+            
+            const letters = ['A', 'B', 'C', 'D'];
+            data.options.forEach((opt, index) => {
+                const btn = document.createElement('button');
+                btn.className = "w-full text-left bg-white p-4 rounded-xl border-2 border-gray-300 hover:border-blue-500 hover:bg-blue-50 focus:bg-blue-100 text-xl transition font-medium flex items-center shadow-sm";
+                btn.innerHTML = `<span class="w-10 h-10 bg-gray-100 rounded-lg flex items-center justify-center font-bold text-gray-700 mr-4 shrink-0 border border-gray-200">${letters[index]}</span> <span>${opt}</span>`;
+                btn.onclick = () => checkAnswer(index, data.correct);
+                optionsContainer.appendChild(btn);
+            });
+        }
+
+        function checkAnswer(selectedIndex, correctIndex) {
+            const isCorrect = selectedIndex === correctIndex;
+            showResultModal(isCorrect);
+            
+            if(isCorrect) {
+                // Save progress
+                progressData[`level${currentLevel}`][currentDifficulty] = true;
+                updateAdventureMap(); // update map state in background
+            }
+        }
+
+        function showResultModal(isCorrect) {
+            const overlay = document.getElementById('result-overlay');
+            const content = document.getElementById('result-modal-content');
+            
+            const iconContainer = document.getElementById('result-icon-container');
+            const title = document.getElementById('result-title');
+            const message = document.getElementById('result-message');
+            
+            const btnNext = document.getElementById('btn-next-challenge');
+            const btnRetry = document.getElementById('btn-retry-challenge');
+            
+            // Reset buttons
+            btnNext.classList.add('hidden');
+            btnRetry.classList.add('hidden');
+
+            if(isCorrect) {
+                iconContainer.className = "w-24 h-24 mx-auto rounded-full flex items-center justify-center text-5xl mb-6 bg-green-100 text-green-600";
+                iconContainer.innerHTML = '<i class="fas fa-check"></i>';
+                title.textContent = "Luar Biasa!";
+                title.className = "text-3xl font-bold mb-2 text-green-600";
+                message.textContent = "Kamu berhasil menganalisis objek dengan tepat.";
+                
+                // Determine next step
+                let currentIdx = difficultyOrder.indexOf(currentDifficulty);
+                if (currentIdx < 2) {
+                    // Next difficulty in same level
+                    btnNext.classList.remove('hidden');
+                    btnNext.innerHTML = 'Lanjut Tantangan <i class="fas fa-arrow-right ml-2"></i>';
+                    btnNext.onclick = () => {
+                        currentDifficulty = difficultyOrder[currentIdx + 1];
+                        closeResultModal();
+                        loadChallenge();
+                    };
+                } else {
+                    // Level Complete
+                    title.textContent = `Level ${currentLevel} Selesai!`;
+                    if (currentLevel < 3) {
+                         message.textContent = "Hebat! Kamu telah membuka Level selanjutnya di Peta Petualangan.";
+                         btnNext.classList.remove('hidden');
+                         btnNext.innerHTML = 'Ke Peta Petualangan <i class="fas fa-map ml-2"></i>';
+                         btnNext.onclick = () => { closeResultModal(); navigate('petualangan'); };
+                    } else {
+                         message.textContent = "Selamat! Kamu telah menyelesaikan SEMUA level petualangan!";
+                         btnNext.classList.remove('hidden');
+                         btnNext.innerHTML = 'Lihat Peta <i class="fas fa-trophy ml-2"></i>';
+                         btnNext.onclick = () => { closeResultModal(); navigate('petualangan'); };
+                    }
+                }
+            } else {
+                iconContainer.className = "w-24 h-24 mx-auto rounded-full flex items-center justify-center text-5xl mb-6 bg-red-100 text-red-600";
+                iconContainer.innerHTML = '<i class="fas fa-times"></i>';
+                title.textContent = "Ups, Belum Tepat!";
+                title.className = "text-3xl font-bold mb-2 text-red-600";
+                message.textContent = "Coba baca teksnya lebih teliti lagi. Perhatikan kata kuncinya!";
+                
+                btnRetry.classList.remove('hidden');
+            }
+
+            overlay.classList.remove('hidden');
+            overlay.classList.add('flex');
+            setTimeout(() => content.classList.remove('scale-95'), 10);
+        }
+
+        function closeResultModal() {
+            const overlay = document.getElementById('result-overlay');
+            const content = document.getElementById('result-modal-content');
+            content.classList.add('scale-95');
+            setTimeout(() => {
+                overlay.classList.add('hidden');
+                overlay.classList.remove('flex');
+            }, 200);
+        }
+
+        function retryChallenge() {
+            closeResultModal();
+        }
+        
+        function nextChallenge() {
+             // Overridden in showResultModal dynamically
+        }
+
+        // --- Refleksi Logic ---
+        function selectEmoji(btn, feel) {
+            // reset all buttons
+            document.querySelectorAll('.emoji-btn').forEach(el => {
+                el.classList.remove('ring-4', 'ring-teal-400', 'bg-teal-50', 'rounded-3xl', 'scale-110');
+            });
+            
+            // highlight selected
+            btn.classList.add('ring-4', 'ring-teal-400', 'bg-teal-50', 'rounded-3xl', 'scale-110');
+
+            const feedbackArea = document.getElementById('refleksi-feedback');
+            const feedbackText = document.getElementById('refleksi-text-feedback');
+            
+            feedbackArea.classList.remove('hidden');
+            
+            if(feel === 'sangat-senang') {
+                feedbackText.innerHTML = `Luar biasa, pahlawan <strong>${playerData.name || 'Siswa'}</strong>! Pertahankan semangat belajarmu yang menyala-nyala!`;
+            } else if (feel === 'senang') {
+                feedbackText.innerHTML = `Bagus sekali! Kamu sudah melakukan yang terbaik hari ini. Terus berlatih membaca teks ya.`;
+            } else {
+                feedbackText.innerHTML = `Tidak apa-apa jika masih bingung. Belajar itu proses. Jangan ragu bertanya pada Ibu Ananda atau baca ulang <em>Rangkuman Materi</em> ya!`;
+            }
+        }
+
+        // Initialize UI map state on load
+        window.onload = function() {
+            updateAdventureMap();
+        }
+
+    </script>
+</body>
+</html>
